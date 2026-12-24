@@ -12,4 +12,5 @@ export interface IMessageBase {
 
     is_expired?: boolean;
     is_open?: boolean;
+    send_state: 0|1|2; // 发送状态 sending|sent|failure
 }

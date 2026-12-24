@@ -108,7 +108,7 @@ export class ChatComponent {
     private recorder: Recorder;
 
 
-    private readonly request: IRequest;
+    private request?: IRequest;
     public editClassify: any = {
         id: 0,
         name: ''
@@ -119,10 +119,12 @@ export class ChatComponent {
 
     constructor() {
         this.themeService.titleChanged.next($localize `Chat`);
-        this.request = this.service.createRequest();
         this.recorder = new Recorder();
-        this.request.open(() => {
-            this.initRequest();
+        this.service.authTicket().subscribe(res => {
+            this.request = this.service.createRequest(this.authService.getUserToken()!);
+            this.request.open(() => {
+                this.initRequest();
+            });
         });
         this.service.batch({
             [COMMAND_HISTORY]: {},
@@ -134,12 +136,11 @@ export class ChatComponent {
             this.histories.set(res[COMMAND_HISTORY].data);
             this.user.set(res[COMMAND_PROFILE]);
         });
-        this.destroyRef.onDestroy(() => this.request.close());
+        this.destroyRef.onDestroy(() => this.request?.close());
     }
 
     private initRequest() {
-        this.request.auth(this.authService.getUserToken()!)
-        .on(COMMAND_ERROR, res => {
+        this.request!.on(COMMAND_ERROR, res => {
             this.toastrService.warning(typeof res === 'object' ? res.message : res);
         }).on(COMMAND_MESSAGE, res => {
             if (!res.data) {
@@ -308,7 +309,7 @@ export class ChatComponent {
             return;
         }
         this.isLoading.set(true);
-        this.request.emit(COMMAND_MESSAGE, {
+        this.request?.emit(COMMAND_MESSAGE, {
             type: this.chatUser()!.type,
             id: this.chatUser()!.id
         });
@@ -393,7 +394,7 @@ export class ChatComponent {
 
     private tapNext() {
         this.isLoading.set(true);
-        this.request.emit(COMMAND_MESSAGE_PING, {
+        this.request?.emit(COMMAND_MESSAGE_PING, {
             type: this.chatUser()!.type,
             id: this.chatUser()!.id,
             start_time: this.nextTime,

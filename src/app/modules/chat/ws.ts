@@ -1,6 +1,6 @@
 import { FileUploadService } from '../../theme/services';
 import { eachObject } from '../../theme/utils';
-import { COMMAND_AUTH, COMMAND_MESSAGE_PING, IRequest, RequestCallback } from './http';
+import { COMMAND_AUTH, COMMAND_HEARTBEAT, COMMAND_MESSAGE_PING, COMMAND_PONG, IRequest, RequestCallback } from './http';
 
 interface IWsOption {
     prefix?: string;
@@ -16,53 +16,46 @@ enum WsMessageType {
 
 type EmptyFunc = () => void;
 
+const HEARTBEAT_INTERVAL_MS = 30000;
+const PONG_TIMEOUT_MS = 10000;
+
 export class WsRequest implements IRequest {
     constructor(
-        endpoint: string, 
-        protocols: any,
+        private endpoint: string, 
+        private protocols: any,
         private readonly uploadService: FileUploadService
     ) {
-        if (endpoint.indexOf('ws') === -1) {
-            endpoint = 'ws://' + endpoint;
+        if (this.endpoint.indexOf('ws') === -1) {
+            this.endpoint = 'ws://' + this.endpoint;
         }
-        if (protocols && protocols.length > 0) {
-            this.conn = new WebSocket(endpoint, protocols);
-        }
-        else {
-            this.conn = new WebSocket(endpoint);
-        }
-        this.conn.onopen = () => {
-            this.fireConnect();
-            this.isReady = true;
-            return null;
-        };
-        this.conn.onclose = () => {
-            this.fireDisconnect();
-            return null;
-        };
-        this.conn.onmessage = (evt: MessageEvent<any>) => {
-            this.messageReceivedFromConn(evt);
-        };
     }
 
     private option: IWsOption = {
-        prefix: 'ws-message:',
+        prefix: 'wsmg:',
         separator: ';',
     };
 
-    private conn: WebSocket;
-
+    private conn?: WebSocket;
+    private heartbeatTimer = 0;
+    private pongTimer = 0;
+    private maxRetries = 5;
+    private retryCount = 0;
+    private reconnectTimer = 0;
     private isReady = false;
-
     private connectListeners: EmptyFunc[] = [];
-
     private disconnectListeners: EmptyFunc[] = [];
-
     private nativeMessageListeners: RequestCallback[] = [];
 
     private messageListeners: {
         [key: string]: RequestCallback[]
     } = {};
+
+    public get state(): number {
+        if (!this.conn) {
+            return WebSocket.CLOSED;
+        }
+        return this.conn.readyState;
+    }
 
     public isNumber(obj: any): boolean {
         return !isNaN(obj - 0) && obj !== null && obj !== '' && obj !== false;
@@ -81,10 +74,7 @@ export class WsRequest implements IRequest {
         return typeof obj === 'object';
     }
 
-    public toMsg(event: string, websocketMessageType: WsMessageType, dataMessage: string) {
-        return this.option.prefix + event + this.option.separator + String(websocketMessageType) + this.option.separator + dataMessage;
-    }
-    public encodeMessage(event: string, data: any) {
+    public pack(event: string, data: any) {
         let m = '';
         let t = WsMessageType.STRING;
         if (this.isNumber(data)) {
@@ -106,51 +96,48 @@ export class WsRequest implements IRequest {
         else if (data !== null && typeof(data) !== 'undefined' ) {
             console.log('unsupported type of input argument passed, try to not include this argument to the \'Emit\'');
         }
-        return this.toMsg(event, t, m);
+        return this.option.prefix + [event, Date.now(), t, m].join(this.option.separator);
     }
-    public decodeMessage(event: string, websocketMessage: string): any {
-        // websocket-message;user;4;themarshaledstringfromajsonstruct
-        const skipLen = this.option.prefix!.length + this.option.separator!.length + event.length + 2;
-        if (websocketMessage.length < skipLen + 1) {
-            return null;
+    public unpack(text: string): {
+        event?: string;
+        data?: any
+    } {
+        // wsmg:user;11111111;4;themarshaledstringfromajsonstruct
+        if (!text.startsWith(this.option.prefix!)) {
+            return {};
         }
-        const websocketMessageType = parseInt(websocketMessage.charAt(skipLen - 2), 10);
-        const theMessage = websocketMessage.substring(skipLen, websocketMessage.length);
-        if (websocketMessageType === WsMessageType.INT) {
-            return parseInt(theMessage, 10);
+        const items: string[] = [];
+        let start = this.option.prefix!.length;
+        for (let i = 0; i < 3; i++) {
+            const next = text.indexOf(this.option.separator!, start);
+            if (next < 0) {
+                break;
+            }
+            items.push(text.substring(start, next - 1));
+            start = next;
         }
-        if (websocketMessageType === WsMessageType.BOOL) {
-            return Boolean(theMessage);
+        items.push(text.substring(start));
+        switch(parseInt(items[2], 10)) {
+            case WsMessageType.INT:
+                return {event: items[0], data: parseInt(items[3], 10)};
+            case WsMessageType.BOOL:
+                return {event: items[0], data: Boolean(items[3])};
+            case WsMessageType.STRING:
+                return {event: items[0], data: items[3]};
+            case WsMessageType.JSON:
+                return {event: items[0], data: JSON.parse(items[3])};
+            default:
+                return {event: items[0]};
         }
-        if (websocketMessageType === WsMessageType.STRING) {
-            return theMessage;
-        }
-        if (websocketMessageType === WsMessageType.JSON) {
-            return JSON.parse(theMessage);
-        }
-        return null;
-    }
-    public getWebsocketCustomEvent(websocketMessage: string) {
-        const websocketMessagePrefixAndSepIdx = this.option.prefix!.length + this.option.separator!.length - 1;
-        if (websocketMessage.length < websocketMessagePrefixAndSepIdx) {
-            return '';
-        }
-        const s = websocketMessage.substring(websocketMessagePrefixAndSepIdx, websocketMessage.length);
-        return s.substring(0, s.indexOf(this.option.separator!));
-    }
-    public getCustomMessage(event: string, websocketMessage: any) {
-        const eventIdx = websocketMessage.indexOf(event + this.option.separator);
-        return websocketMessage.substring(eventIdx + event.length + this.option.separator!.length + 2, websocketMessage.length);
     }
     public messageReceivedFromConn(evt: MessageEvent<string>) {
-        const message = evt.data;
-        if (message.indexOf(this.option.prefix!) !== -1) {
-            const event1 = this.getWebsocketCustomEvent(message);
-            if (event1 !== '') {
-                // it's a custom message
-                this.trigger(event1, this.decodeMessage(event1, message));
-                return;
-            }
+        const message = this.unpack(evt.data);
+        if (message.event === COMMAND_PONG) {
+            return;
+        }
+        if (message.event) {
+            this.trigger(message.event, message.data);
+            return;
         }
         this.fireNativeMessage(message);
     }
@@ -220,7 +207,38 @@ export class WsRequest implements IRequest {
             cb(message);
         });
     }
-    public open(cb: () => void): IRequest {
+    public open(cb?: () => void): IRequest {
+        const state = this.state;
+        if (state !== WebSocket.OPEN && state !== WebSocket.CONNECTING) {
+            if (this.protocols && this.protocols.length > 0) {
+                this.conn = new WebSocket(this.endpoint, this.protocols);
+            }
+            else {
+                this.conn = new WebSocket(this.endpoint);
+            }
+            this.conn.onopen = () => {
+                this.fireConnect();
+                this.isReady = true;
+                this.startHeartbeat();
+                return null;
+            };
+            this.conn.onclose = () => {
+                this.stopHeartbeat();
+                this.fireDisconnect();
+                this.scheduleReconnect();
+                return null;
+            };
+            this.conn.onmessage = (evt: MessageEvent<any>) => {
+                this.clearPongTimer();
+                this.messageReceivedFromConn(evt);
+            };
+            this.conn.onerror = (err) => {
+                console.error('[WS] 错误', err);
+            }
+        }
+        if (!cb) {
+            return this;
+        }
         return this.onConnect(cb);
     }
 
@@ -230,10 +248,15 @@ export class WsRequest implements IRequest {
     }
 
     public close() {
-        this.conn.close();
+        if (this.conn) {
+            this.startHeartbeat();
+            this.conn.close();
+            this.conn = undefined;
+        }
+        
     }
     public emitMessage(websocketMessage: any) {
-        this.conn.send(websocketMessage);
+        this.conn?.send(websocketMessage);
         return this;
     }
     public emit(event: string, data?: any): IRequest {
@@ -243,7 +266,7 @@ export class WsRequest implements IRequest {
         if (typeof data === 'object' && data instanceof FormData) {
             return this.emitForm(event, data);
         }
-        this.emitMessage(this.encodeMessage(event, data));
+        this.emitMessage(this.pack(event, data));
         return this;
     }
 
@@ -258,7 +281,7 @@ export class WsRequest implements IRequest {
                     items[key] = text;
                     items[key + '_name'] = val.name
                     if (count < 1) {
-                        this.emitMessage(this.encodeMessage(event, items));
+                        this.emitMessage(this.pack(event, items));
                     }
                 });
                 return;
@@ -266,7 +289,7 @@ export class WsRequest implements IRequest {
             items[key] = /^\d+$/.test(val) ? parseInt(val) : val;
         });
         if (count < 1) {
-            this.emitMessage(this.encodeMessage(event, items));
+            this.emitMessage(this.pack(event, items));
         }
         return this;
     }
@@ -278,5 +301,55 @@ export class WsRequest implements IRequest {
             this.emit(key, item);
         });
         return this;
+    }
+
+    private startHeartbeat() {
+        this.stopHeartbeat()
+        this.heartbeatTimer = window.setInterval(() => {
+            if (this.conn?.readyState !== WebSocket.OPEN) {
+                return
+            }
+
+            this.emit(COMMAND_HEARTBEAT);
+            this.armPongTimer();
+        }, HEARTBEAT_INTERVAL_MS)
+    }
+
+    private armPongTimer() {
+        this.clearPongTimer();
+        this.pongTimer = window.setTimeout(() => {
+            console.warn('[WS] 心跳超时(未收到 pong),按连接已失效处理并重连');
+            try {
+                this.conn?.close()
+            } catch (e) {
+                console.error('[WS] 关闭失效连接时出错', e)
+            }
+        }, PONG_TIMEOUT_MS);
+    }
+
+    private clearPongTimer() {
+        if (this.pongTimer) {
+            clearTimeout(this.pongTimer);
+            this.pongTimer = 0;
+        }
+    }
+
+    private stopHeartbeat() {
+        if (this.heartbeatTimer) {
+            clearInterval(this.heartbeatTimer);
+            this.heartbeatTimer = 0;
+        }
+        this.clearPongTimer();
+    }
+
+    private scheduleReconnect() {
+        if (this.retryCount >= this.maxRetries) {
+            console.log('[WS] 重连次数已达上限');
+            return
+        }
+        const delay = Math.min(1000 * Math.pow(2, this.retryCount), 30000)
+        this.retryCount++
+        console.log(`[WS] ${delay / 1000}s 后重连 (第 ${this.retryCount} 次)`)
+        this.reconnectTimer = window.setTimeout(() => this.open(), delay)
     }
 }

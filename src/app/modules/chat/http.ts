@@ -3,6 +3,8 @@ import { Observable } from 'rxjs';
 import { eachObject } from '../../theme/utils';
 
 export const COMMAND_AUTH = 'auth';
+export const COMMAND_HEARTBEAT = 'heartbeat';
+export const COMMAND_PONG = 'pong';
 export const COMMAND_ERROR = 'error';
 export const COMMAND_PROFILE = 'chat/user';
 export const COMMAND_MESSAGE = 'chat/message';
@@ -12,12 +14,13 @@ export const COMMAND_GROUPS = 'team';
 
 export const COMMAND_MESSAGE_PING = 'chat/message/ping';
 export const COMMAND_MESSAGE_SEND = 'chat/message/send';
+export const COMMAND_MESSAGE_REVOKE = 'chat/message/revoke'; // 撤回
+export const COMMAND_MESSAGE_TYPING = 'chat/message/typing'; // 输入中...
 
 export type RequestCallback = (data?: any) => void;
 
 export interface IRequest {
     open(cb: () => void): IRequest;
-    auth(token: string): IRequest;
     emit(event: string, data?: any): IRequest;
     emitBatch(data: {
         [key: string]: any
@@ -40,10 +43,6 @@ export class HttpRequest implements IRequest {
 
     public open(cb: () => void): IRequest {
         cb()
-        return this;
-    }
-
-    public auth(token: string): IRequest {
         return this;
     }
     public emit(event: string, data?: any): IRequest {

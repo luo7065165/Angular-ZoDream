@@ -83,6 +83,15 @@ export class ChatService {
         }});
     }
 
+    public send(user: IChatWith, kind: number, content: string) {
+        return this.http.post<IDataOne<IMessage>>('chat/message/send', {
+            type: user.type,
+            id: user.id,
+            kind,
+            content
+        });
+    }
+
     public sendText(user: IChatWith, content: string) {
         return this.http.post<IDataOne<IMessage>>('chat/message/send_text', {
             type: user.type,
@@ -143,22 +152,34 @@ export class ChatService {
         }>('chat/batch', data);
     }
 
-    public createRequest(): IRequest {
+    public authTicket() {
+        return this.http.get<IDataOne<string>>('auth/user/ticket');
+    }
+
+    public generateMessageId(now = Date.now()) {
+        if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+            return crypto.randomUUID();
+        }
+        return `${now.toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+    }
+
+    public createRequest(token: string): IRequest {
         return this.initHttp();
-        // return this.initWs();
+        // return this.initWs(token);
     }
 
     private initHttp(): IRequest {
         return new HttpRequest(this.http);
     }
 
-    private initWs(): IRequest {
+    private initWs(ticket: string): IRequest {
         const timestamp = getCurrentTime();
         const sign = Md5.hashStr(environment.appid + timestamp + environment.secret);
         return new WsRequest(uriEncode(environment.apiEndpoint.replace(/^.+?:\/\//, 'ws://') + 'chat/ws', {
             appid: environment.appid,
             timestamp,
-            sign
+            sign,
+            ticket
         }), undefined, this.uploadService)
     }
 }

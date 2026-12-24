@@ -44,6 +44,8 @@ export interface IMessage extends IMessageBase {
     extra_rule: IExtraRule[];
     user:       IUserItem;
     receive:    IFriend;
+
+    message_id?: string;// 前端发生id,用来标记发送状态
 }
 
 export interface IChatHistory {
