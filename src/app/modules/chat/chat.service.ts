@@ -16,6 +16,10 @@ export class ChatService {
     private readonly http = inject(HttpClient);
     private readonly uploadService = inject(FileUploadService);
 
+    public get useWebsocket() {
+        return false;
+    }
+
     public profile() {
         return this.http.get<IFriend>(COMMAND_PROFILE);
     }
@@ -70,6 +74,24 @@ export class ChatService {
 
     public teamCreate(data: any) {
         return this.http.post<IDataOne<boolean>>('team/home/create', data);
+    }
+
+    public teamLeave(id: any) {
+        return this.http.delete<IDataOne<boolean>>('team/home/leave', {
+            params: {id}
+        });
+    }
+
+    public teamKick(id: any, user: any) {
+        return this.http.delete<IDataOne<boolean>>('team/home/kick', {
+            params: {id, user}
+        });
+    }
+
+    public teamDisband(id: any) {
+        return this.http.delete<IDataOne<boolean>>('team/home/disband', {
+            params: {id}
+        });
     }
 
     public messages(user: IChatWith, start_time: number = 0) {
@@ -152,8 +174,8 @@ export class ChatService {
         }>('chat/batch', data);
     }
 
-    public authTicket() {
-        return this.http.get<IDataOne<string>>('auth/user/ticket');
+    public authTicket(sid?: any) {
+        return this.http.get<IDataOne<string>>('auth/user/ticket', {params: {sid}});
     }
 
     public generateMessageId(now = Date.now()) {
@@ -164,8 +186,10 @@ export class ChatService {
     }
 
     public createRequest(token: string): IRequest {
-        return this.initHttp();
-        // return this.initWs(token);
+        if (!this.useWebsocket) {
+            return this.initHttp();
+        }
+        return this.initWs(token);
     }
 
     private initHttp(): IRequest {

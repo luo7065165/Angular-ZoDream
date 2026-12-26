@@ -1,5 +1,5 @@
 import { Component, DOCUMENT, DestroyRef, Renderer2, ViewEncapsulation, inject } from '@angular/core';
-import { ActivationEnd, NavigationEnd, Router } from '@angular/router';
+import { ActivationEnd, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { AppState } from './theme/interfaces';
 import { selectSystemConfig } from './theme/reducers/system.selectors';
@@ -24,11 +24,14 @@ export class AppComponent {
 
 
     constructor() {
-        this.auth.systemBoot();
-        const loading = this.document.querySelector('.loading-theme');
-        if (loading) {
-            this.renderer.setStyle(loading, "display", "none");
-        }
+        this.themeService.fingerprint()
+            .subscribe(res => {
+            this.auth.systemBoot(res);
+            const loading = this.document.querySelector('.loading-theme');
+            if (loading) {
+                this.renderer.setStyle(loading, "display", "none");
+            }
+        });
         const queryFn = window.matchMedia('(min-width: 48rem)');
         this.onResize(queryFn);
         queryFn.addEventListener('change', () => this.onResize(queryFn));

@@ -1,27 +1,35 @@
-import { Component, computed, DestroyRef, effect, inject, input, signal } from '@angular/core';
-import { twoPad } from '../../../theme/utils';
+import { Component, computed, DestroyRef, effect, inject, input, output, signal, untracked } from '@angular/core';
+import { IMessageBase } from '../model';
+import { IBlockItem } from '../../link-rule';
+import { assetUri, twoPad } from '../../../theme/utils';
 
 @Component({
     standalone: false,
-    selector: 'app-voice-player',
-    templateUrl: './voice-player.component.html',
-    styleUrls: ['./voice-player.component.scss']
+    selector: 'app-msg-voice-node',
+    templateUrl: './voice-node.component.html',
+    styleUrls: ['./voice-node.component.scss']
 })
-export class VoicePlayerComponent {
-
+export class VoiceNodeComponent {
     private readonly destroyRef = inject(DestroyRef);
 
-    public readonly src = input<string>();
+    public readonly value = input.required<IMessageBase>();
+    public readonly tapped = output<IBlockItem>();
+
+    
     public readonly progress = signal(0);
     public readonly duration = signal(0);
     public readonly paused = signal(true);
+    private src = '';
     private audioElement?: HTMLAudioElement;
     private booted = false;
 
     constructor() {
         effect(() => {
-            this.src();
-            this.booted = false;
+            this.value();
+            untracked(() => {
+                this.booted = false;
+                this.src = this.getMediaSource(this.value());
+            });
         });
 
         this.destroyRef.onDestroy(() => {
@@ -31,7 +39,6 @@ export class VoicePlayerComponent {
             this.audio.pause();
         });
     }
-
 
     private get audio(): HTMLAudioElement {
         if (!this.audioElement) {
@@ -50,15 +57,15 @@ export class VoicePlayerComponent {
     });
 
     public tapPlay() {
-        if (!this.paused) {
+        if (!this.paused()) {
             this.audio.pause();
             return;
         }
         if (!this.booted) {
-            this.audio.src = this.src()!;
+            this.audio.src = this.src;
             this.booted = true;
         }
-        if (!this.src()) {
+        if (!this.src) {
             return;
         }
         this.audio.play();
@@ -95,4 +102,20 @@ export class VoicePlayerComponent {
     private formatMinute(time: number): string {
         return [Math.floor(time / 60), Math.floor(time % 60)].map(twoPad).join(':');
     }
+
+    private getMediaSource(item: IMessageBase) {
+        if (!item.extra_rule || item.extra_rule.length < 1) {
+            return assetUri(item.content);
+        }
+        const rule = item.extra_rule[0];
+        if (item.type === 1) {
+            return assetUri(rule.i);
+        }
+        if (item.type === 2 || item.type === 3) {
+            return assetUri(rule['f']);
+        }
+        return assetUri(rule.s);
+    }
+
+
 }

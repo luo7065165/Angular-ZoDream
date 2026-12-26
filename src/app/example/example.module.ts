@@ -13,6 +13,7 @@ import { DesktopModule } from '../components/desktop';
 import { TabletModule } from '../components/tablet';
 import { ZreChartModule } from '../components/chart';
 import { FormField } from '@angular/forms/signals';
+import { MessageContainerModule } from '../components/message-container';
 
 @NgModule({
     imports: [
@@ -28,6 +29,7 @@ import { FormField } from '@angular/forms/signals';
         FormField,
         AuthSharedModule,
         ExampleRoutingModule,
+        MessageContainerModule,
         ZreSwiperModule,
         ZreChartModule.forChild()
     ],

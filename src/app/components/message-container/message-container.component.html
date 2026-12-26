@@ -1,55 +1,90 @@
-<div class="message-container">
-    @if (more()) {
-        <p class="message-more" (click)="tapMore()" i18n>Load more</p>
-    }
-    @for (item of formatItems(); track $index) {
-        @if (item.type === 99) {
-            <p class="message-line">{{ item.content }}</p>
-        } @else {
-            <div [class]="messageIsUser(item) ? 'message-right' :  'message-left'">
-                <img class="avatar" [src]="formatAsset(item.user.avatar)">
-                <div class="content">
-                    @switch (item.type) {
-                        @case (1) {
-                            <img [src]="getMediaSource(item)">
-                        }
-                        @case (2) {
-                            <video [src]="getMediaSource(item)"></video>
-                        }
-                        @case (3) {
-                            <app-voice-player [src]="getMediaSource(item)" />
-                        }
-                        @case (4) {
-                            <div class="file-block">
-                                {{ item.content }}
-                                <i class="iconfont icon-download" i18n-title title="Download" (click)="tapDownFile(item)"></i>
-                            </div>
-                        }
-                        @case (66) {
-                            <div class="bonus-block" [class]="{'bonus-open': item.is_open, 'bonus-expired': item.is_expired}" (click)="onRuleTap(item)">
-                                <div class="bonus-header"></div>
-                                <div class="bonus-body"></div>
-                                <div class="bonus-icon" i18n>Open</div>
-                            </div>
-                        }
-                        @case (80) {
-                            <div class="news-block">
-                                @for (news of item.items!; track $index;let j = $index) {
-                                    <div [class]="{'cover-news-item': j < 1, 'news-item': j > 0}" (click)="tapNewsItem(news)">
-                                        <div class="news-title">{{ news.title }}</div>
-                                        <div class="news-thumb">
-                                            <img [src]="formatAsset(news.thumb)" [alt]="news.title">
-                                        </div>
-                                    </div>
-                                }
-                            </div>
-                        }
-                        @default {
-                            <app-rule-block [value]="item.content" [rules]="item.extra_rule!" (tapped)="onRuleTap($event)" />
-                        }
-                    }
+@if (more()) {
+    <p class="message-more" (click)="tapMore()" i18n>Load more</p>
+}
+@for (item of formatItems(); track $index) {
+    @if (item.type === 99) {
+        <p class="message-line">{{ item.content }}</p>
+    } @else {
+        <div [class]="messageIsUser(item) ? 'message-right' :  'message-left'">
+            @if (multiple()) {
+                <div class="block-checkbox">
+                    <i class="checkbox" [class.checked]="item.is_checked" (click)="toggleCheck(item)"></i>
                 </div>
+            }
+            <div class="block-icon">
+                <img [src]="formatAsset(item.user.avatar)">
             </div>
-        }
+            <div class="block-body">
+                <div class="block-meta-bar">
+                    {{ item.user.name }}
+                </div>
+                <div class="block-node-container">
+                @switch (item.type) {
+                    @case (1) {
+                        <app-msg-image-node [value]="item"/>
+                    }
+                    @case (2) {
+                        <app-msg-video-node [value]="item"/>
+                    }
+                    @case (3) {
+                        <app-msg-voice-node class="--with-arrow" [value]="item" />
+                    }
+                    @case (4) {
+                        <app-msg-file-node [value]="item" />
+                    }
+                    @case (50) {
+                        <app-msg-call-node class="--with-arrow" [value]="item" />
+                    }
+                    @case (55) {
+                        <app-msg-contact-node [value]="item" />
+                    }
+                    @case (60) {
+                        <app-msg-forward-node [value]="item" />
+                    }
+                    @case (66) {
+                        <app-msg-bonus-node class="--with-arrow" [value]="item" />
+                    }
+                    @case (80) {
+                        <app-msg-news-node [value]="item" />
+                    }
+                    @case (81) {
+                        <app-msg-article-node [value]="item" />
+                    }
+                    @case (88) {
+                        <app-msg-page-node [value]="item" />
+                    }
+                    @case (90) {
+                        <app-msg-confirm-node [value]="item" />
+                    }
+                    @default {
+                        <app-msg-text-node class="--with-arrow" [value]="item" (tapped)="onRuleTap($event)"/>
+                        <div class="block-toolbar">
+                            <a title="转发">
+                                <i class="iconfont icon-paper-plane"></i>
+                            </a>
+                            <a title="引用">
+                                <i class="iconfont icon-undo"></i>
+                            </a>
+                            <a title="复制">
+                                <i class="iconfont icon-copy"></i>
+                            </a>
+                            <a title="置顶">
+                                <i class="iconfont icon-pin"></i>
+                            </a>
+                            <a title="删除">
+                                <i class="iconfont icon-trash"></i>
+                            </a>
+                        </div>
+                    }
+                }
+                </div>
+                @if (item.quote) {
+                    <div class="block-quote-container">
+                        <app-msg-text-node [value]="item.quote"/>
+                    </div>
+                }
+            </div>
+            
+        </div>
     }
-</div>
+}

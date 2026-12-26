@@ -1,0 +1,14 @@
+<div class="node-body">
+    @if (header()) {
+        <div class="node-header">{{ header() }}</div>
+    }
+    {{ content() }}
+</div>
+<div class="node-toolbar">
+    <a class="btn btn-outline-primary">
+        <i class="iconfont icon-check"></i>
+    </a>
+    <a class="btn btn-outline-danger">
+        <i class="iconfont icon-close"></i>
+    </a>
+</div>

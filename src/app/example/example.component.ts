@@ -38,6 +38,11 @@ export class ExampleComponent {
                     url: './form'
                 },
                 {
+                    name: $localize `Chatroom`,
+                    icon: 'icon-group',
+                    url: './chatroom'
+                },
+                {
                     name: $localize `Tour`,
                     icon: 'icon-paper-plane',
                     url: './tour'

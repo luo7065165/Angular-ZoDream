@@ -1,0 +1,28 @@
+@use '../../../theme/theme';
+:host {
+    --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
+    background-color: var(--#{theme.$prefix}node-arrow);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    display: block;
+    padding: 0.5em 0.625em;
+}
+
+.player-bar {
+    display: flex;
+    min-width: 20rem;
+    box-sizing: border-box;
+    line-height: 2.5rem;
+    .slider {
+        flex: 1;
+        padding-top: 1rem;
+    }
+    .time {
+        line-height: 80rpx;
+        font-size: 12px;
+    }
+    ::ng-deep {
+        .progress {
+            --#{theme.$prefix}progress-height: .4rem;
+        }
+    }
+}

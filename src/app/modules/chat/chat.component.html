@@ -42,7 +42,7 @@
             <div class="name">{{ user()!.name }}</div>
             <div class="remark">{{ user()!.signature }}</div>
         </div>
-        <div class="search-input" (click)="searchMode.set(true)">
+        <div class="search-input" (click)="toggleSearch(true)">
             <i class="iconfont icon-search"></i>
             <span i18n>Contacts, Groups or Messages</span>
             <i class="iconfont icon-plus" (click)="tapAdd($event)"></i>

@@ -17,6 +17,7 @@ import { ExampleSwiperComponent } from './swiper/swiper.component';
 import { ExampleCommentComponent } from './single-page/comment/comment.component';
 import { ExampleBuyComponent } from './single-page/buy/buy.component';
 import { ExampleTimelineComponent } from './single-page/timeline/timeline.component';
+import { ExampleChatroomComponent } from './single-page/chatroom/chatroom.component';
 
 
 const routes: Routes = [
@@ -85,6 +86,10 @@ const routes: Routes = [
                 component: ExampleTimelineComponent
             },
             {
+                path: 'chatroom',
+                component: ExampleChatroomComponent
+            },
+            {
                 path: 'home',
                 component: ExampleHomeComponent
             },
@@ -110,5 +115,6 @@ export const ExampleRoutingComponents = [
     ExamplePlayerComponent, ExampleEditorComponent, 
     ExampleFileComponent, ExampleModalComponent, ExampleFormControlComponent, 
     ExampleSwiperComponent, ExampleCommentComponent,
-    ExampleBuyComponent, ExampleTimelineComponent
+    ExampleBuyComponent, ExampleTimelineComponent,
+    ExampleChatroomComponent
 ];

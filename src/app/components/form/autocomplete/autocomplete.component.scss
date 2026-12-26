@@ -1,6 +1,7 @@
 @use '../../../theme/theme';
 :host {
     position: relative;
+    display: block;
     .autocomplete__container {
         box-sizing: border-box;
         position: absolute;

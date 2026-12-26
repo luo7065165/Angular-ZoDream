@@ -1,0 +1,40 @@
+@use '../../../theme/theme';
+:host {
+    --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
+    background-color: var(--#{theme.$prefix}node-arrow);
+    color: var(--#{theme.$prefix}body-text);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    display: block;
+    min-width: 16rem;
+    padding: 0.5em 0.625em;
+    user-select: none;
+}
+
+.node-header {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    .node-icon {
+        font-size: 2.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: var(--#{theme.$prefix}message-radius);
+        img {
+            width: 100%;
+            object-fit: contain;
+        }
+    }
+    .node-name {
+        font-weight: 700;
+    }
+    .node-body {
+        flex: 1;
+    }
+    .node-meta-bar {
+        font-size: .8rem;
+    }
+}
+.node-footer {
+    font-size: .8rem;
+    color: var(--#{theme.$prefix}meta-text);
+}

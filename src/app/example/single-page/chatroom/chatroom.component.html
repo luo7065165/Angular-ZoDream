@@ -1,0 +1,21 @@
+<div class="chatroom" [style]="{left: offsetLeft() + 'px'}">
+    <div class="message-title-bar">
+        <span class="control-body" i18n>Chatroom</span>
+    </div>
+    <div class="message-pin-bar">
+        <i class="iconfont icon-pin"></i>
+        <div class="pin-body">最顶消息</div>
+    </div>
+    <app-message-container [currentId]="authUser().id" [items]="items()"/>
+    <div class="message-tools">
+        <i class="iconfont icon-smile-o"></i>
+        <i class="iconfont icon-image"></i>
+    </div>
+    <div class="message-editor">
+        <textarea i18n-placeholder placeholder="Reply to this." [formField]="dataForm.content"></textarea>
+        <div class="message-action">
+            <div class="size-tip">{{ wordLength() }}/500</div>
+            <app-action-button class="btn btn-primary" (tapped)="tapSend($event)" i18n>Send</app-action-button>
+        </div>
+    </div>
+</div>

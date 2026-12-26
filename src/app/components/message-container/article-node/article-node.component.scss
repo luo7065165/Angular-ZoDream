@@ -1,0 +1,57 @@
+@use '../../../theme/theme';
+:host {
+    --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
+    background-color: var(--#{theme.$prefix}node-arrow);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5em;
+    min-width: 20rem;
+    word-break: break-word;
+}
+.node-body {
+    min-height: 4rem;
+    padding: 0.5em 0.625em;
+}
+.node-flex-bar {
+    margin-top: .8rem;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0.625em;
+    a {
+        &:not(:last-of-type) {
+            margin-right: .4rem;
+        }
+    }
+}
+.node-tag-bar {
+    .tag-item {
+        display: inline-block;
+        line-height: 1.6rem;
+        padding: 0 .8rem;
+        border-radius: .8rem;
+        font-size: .8rem;
+        background-color: var(--#{theme.$prefix}secondary);
+        color: var(--#{theme.$prefix}secondary-text);
+        user-select: none;
+    }
+}
+.node-meta-bar {
+    font-size: .8rem;
+    color: var(--#{theme.$prefix}meta-text);
+    padding: 0 0.625em;
+    a {
+        --#{theme.$prefix}link-text: var(--#{theme.$prefix}meta-text);
+    }
+}
+.node-comment-bar {
+    display: flex;
+    justify-content: space-between;
+    line-height: 2rem;
+    border-top: 1px solid var(--#{theme.$prefix}border);
+    padding: 0 0.625em;
+    color: var(--#{theme.$prefix}body-text);
+    .iconfont {
+        color: var(--#{theme.$prefix}meta-text);
+    }
+}

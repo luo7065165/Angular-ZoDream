@@ -1,9 +1,11 @@
 import { DOCUMENT, DestroyRef, Injectable, inject } from '@angular/core';
 import { css, documentHeight, scrollBottom, toggleClass, windowHeight } from '../utils/doc';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject, defer, Observable, of, Subject } from 'rxjs';
 import { INavigationDisplay, NavigationDisplayMode } from '../models/event';
 import { Router } from '@angular/router';
 import { SuggestChangeEvent } from '../../components/form';
+import FingerprintJS from '@fingerprintjs/fingerprintjs'
+import { FINGERPRINT_KEY } from './keep-alive.service';
 
 @Injectable({
     providedIn: 'root'
@@ -199,5 +201,27 @@ export class ThemeService {
             element = this.document.documentElement;
         }
         element.exitFullscreen();
+    }
+
+    /**
+     * 获取指纹id
+     * @returns 
+     */
+    public fingerprint(): Observable<string> {
+        const now = Date.now();
+        const history = window.localStorage.getItem(FINGERPRINT_KEY);
+        if (history) {
+            const data = JSON.parse(history);
+            return of(data.k);
+        }
+        return defer(() => FingerprintJS.load()
+            .then(fp => fp.get())
+            .then(res => {
+                window.localStorage.setItem(FINGERPRINT_KEY, JSON.stringify({
+                    K: res.visitorId,
+                    t: now
+                }));
+                return res.visitorId;
+            }));
     }
 }

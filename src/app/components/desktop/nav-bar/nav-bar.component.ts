@@ -53,7 +53,7 @@ export class NavBarComponent implements SuggestChangeEvent {
             this.isPaneOverlay.set(isTablet);
             this.displayMode.set(isTablet ? NavigationDisplayMode.BottomOverlay : NavigationDisplayMode.Inline);
             this.emitResize();
-        })
+        });
         this.$textChanged.pipe(
             throttleTime(500, asyncScheduler, { leading: false, trailing: true }),
             takeUntilDestroyed(this.destroyRef)

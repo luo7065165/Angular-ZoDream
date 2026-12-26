@@ -1,0 +1,39 @@
+@use '../../../theme/theme';
+:host {
+    --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
+    background-color: var(--#{theme.$prefix}node-arrow);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    border: 1px solid var(--#{theme.$prefix}border);
+    overflow: hidden;
+    display: flex;
+}
+
+.play-mask {
+    background-color: var(--#{theme.$prefix}panel);
+    position: relative;
+    min-width: 6rem;
+    min-height: 6rem;
+    .play-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin-top: -2rem;
+        margin-left: -2rem;
+        font-size: 3rem;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        padding-left: .6rem;
+        border: 1px solid var(--#{theme.$prefix}border);
+        background-color: rgba(var(--#{theme.$prefix}mask-rgb), .1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+video,
+img {
+    max-width: 20rem;
+    max-height: 20rem;
+}

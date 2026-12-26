@@ -1,0 +1,13 @@
+@use '../../../theme/theme';
+:host {
+    --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
+    background-color: var(--#{theme.$prefix}node-arrow);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    border: 1px solid var(--#{theme.$prefix}border);
+    overflow: hidden;
+    display: flex;
+}
+img {
+    max-width: 20rem;
+    max-height: 20rem;
+}

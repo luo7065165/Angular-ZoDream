@@ -1,0 +1,27 @@
+@for (item of items(); track $index;let first = $first) {
+    @if (first) {
+        <div class="cover-article-item" (click)="tapNewsItem(item)">
+            <div class="item-body">
+                <div class="item-title">{{ item.title }}</div>
+                <div class="item-thumb">
+                    <img [src]="formatAsset(item.thumb)" [alt]="item.title">
+                </div>
+            </div>
+            <div class="item-meta">
+                {{ item.description }}
+            </div>
+        </div>
+    } @else {
+        <div class="article-item" (click)="tapNewsItem(item)">
+            <div class="item-body">
+                <div class="item-title">{{ item.title }}</div>
+                <div class="item-meta">
+                    {{ item.description }}
+                </div>
+            </div>
+            <div class="item-thumb">
+                <img [src]="formatAsset(item.thumb)" [alt]="item.title">
+            </div>
+        </div>
+    }
+}

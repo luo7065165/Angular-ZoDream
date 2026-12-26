@@ -140,7 +140,8 @@ export class MessageComponent {
                         content: data.content,
                         user: this.authUser()!,
                         type: 0,
-                        created_at: new Date()
+                        created_at: new Date(),
+                        send_state: 1
                     });
                     return [...v];
                 });

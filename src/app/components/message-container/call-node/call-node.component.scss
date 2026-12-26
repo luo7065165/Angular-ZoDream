@@ -1,0 +1,52 @@
+@use '../../../theme/theme';
+
+:host {
+    --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
+    color: var(--#{theme.$prefix}body-text);
+    &.--with-ask,
+    &.--with-call {
+        .node-body {
+            user-select: none;
+            min-height: 4rem;
+            flex-direction: column;
+            justify-content: center;
+            border-radius: var(--#{theme.$prefix}message-radius) var(--#{theme.$prefix}message-radius) 0 0;
+        }
+    }
+    &.--with-ask {
+        --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}primary);
+        color: var(--#{theme.$prefix}primary-text);
+    }
+    &.--with-call {
+        --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}success);
+        color: var(--#{theme.$prefix}success-text);
+        .node-toolbar {
+            justify-content: center;
+        }
+        .--with-large {
+            width: 10rem;
+        }
+    }
+}
+
+.node-body {
+    background-color: var(--#{theme.$prefix}node-arrow);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    line-height: 1.5em;
+    width: 16rem;
+    display: flex;
+    flex-direction: row;
+    padding: 0.5em 0.625em;
+    word-break: break-word;
+    gap: .4rem;
+    .node-header {
+        text-align: center;
+        border-bottom: 1px solid var(--#{theme.$prefix}border);
+    }
+}
+
+.node-toolbar {
+    display: flex;
+    justify-content: space-between;
+    padding: .4rem .8rem;
+}

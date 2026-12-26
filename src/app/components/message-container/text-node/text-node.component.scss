@@ -1,0 +1,11 @@
+@use '../../../theme/theme';
+:host {
+    --#{theme.$prefix}node-arrow: rgba(0, 255, 255, 0.16);
+    background-color: var(--#{theme.$prefix}node-arrow);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    display: block;
+    line-height: 1.5em;
+    min-width: 3rem;
+    padding: 0.5em 0.625em;
+    word-break: break-word;
+}

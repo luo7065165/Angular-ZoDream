@@ -25,7 +25,7 @@ import { RenameDialogComponent } from './rename/rename-dialog.component';
 import { ProfileDialogComponent } from './profile/profile-dialog.component';
 import { SelectDialogComponent } from './select/select-dialog.component';
 import { form, required } from '@angular/forms/signals';
-import { interval, Subscription } from 'rxjs';
+import { interval, Subscription, switchMap } from 'rxjs';
 import { TeamCreateComponent } from './team/create/team-create.component';
 
 const LOOP_SPACE_TIME = 20;
@@ -54,7 +54,6 @@ interface IMessagePing {
 export class ChatComponent {
     private readonly service = inject(ChatService);
     private readonly toastrService = inject(DialogService);
-    private readonly authService = inject(AuthService);
     private readonly themeService = inject(ThemeService);
     private readonly injector = inject(Injector);
     private readonly destroyRef = inject(DestroyRef);
@@ -120,12 +119,23 @@ export class ChatComponent {
     constructor() {
         this.themeService.titleChanged.next($localize `Chat`);
         this.recorder = new Recorder();
-        this.service.authTicket().subscribe(res => {
-            this.request = this.service.createRequest(this.authService.getUserToken()!);
+        if (this.service.useWebsocket) {
+            this.themeService.fingerprint()
+            .pipe(switchMap(sid => this.service.authTicket(sid)))
+            .subscribe(res => {
+                this.request = this.service.createRequest(res.data);
+                this.request.open(() => {
+                    this.initRequest();
+                });
+            });
+             
+        } else {
+            this.request = this.service.createRequest('');
             this.request.open(() => {
                 this.initRequest();
             });
-        });
+        }
+        
         this.service.batch({
             [COMMAND_HISTORY]: {},
             [COMMAND_PROFILE]: {},
@@ -206,6 +216,7 @@ export class ChatComponent {
     }
 
     public tapContextMenu(e: MouseEvent, user?: IUser) {
+        this.navOpen.set(false);
         this.contextMenu()!.open(e, !user ? [
             {
                 name: $localize `Add Group`,
@@ -234,6 +245,12 @@ export class ChatComponent {
     
     public toggleDrop() {
         this.navOpen.update(v => !v);
+        this.searchMode.set(false);
+    }
+
+    public toggleSearch(toggle?: boolean) {
+        this.navOpen.set(false);
+        this.searchMode.update(v => typeof toggle !== 'undefined' ? toggle : !v);
     }
 
     /**

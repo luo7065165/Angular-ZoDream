@@ -1,0 +1,17 @@
+@if (data()) {
+<div class="node-header">
+    <div class="node-icon">
+        <img [src]="data()!.avatar" [alt]="data()!.name">
+    </div>
+    <div class="node-body">
+        <div class="node-name">
+            {{ data()!.name }}
+        </div>
+    </div>
+</div>
+<div class="node-footer">
+    名片
+</div>
+} @else {
+    错误
+}

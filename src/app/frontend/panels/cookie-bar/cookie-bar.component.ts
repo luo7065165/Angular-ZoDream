@@ -33,7 +33,12 @@ export class CookieBarComponent {
                 {
                     name: CookiePolicyKey,
                     time: '11 months',
-                    description: 'Cookies are set by the Cookie Plugin to store the user\'s consent to the use of cookies; it does not store any personal data.'
+                    description: $localize `Cookies are set by the Cookie Plugin to store the user's consent to the use of cookies; it does not store any personal data.`
+                },
+                {
+                    name: $localize `Webview Fingerprint`,
+                    time: '11 months',
+                    description: $localize `Only collect non-identifiable information; Generate irreversible hashes; Do not access the device file system; For multi-device connection management.`
                 }
             ]
         },

@@ -1,0 +1,10 @@
+@if (paused()) {
+    <div class="play-mask">
+        <img [src]="cover()" alt="点击播放">
+        <div class="play-icon">
+            <i class="iconfont icon-play" (click)="tapPlay()"></i>
+        </div>
+    </div>
+} @else {
+    <video [src]="src()"></video>
+}

@@ -12,8 +12,6 @@ const HistoryTitle = $localize `Query results`;
 export class SearchService {
     private readonly router = inject(Router);
 
-
-
     private queriesCheckFn: HistoryCheckFn = this.queriesDefaultCheck({keywords: '', page: 1, per_page: 20});
 
     /**

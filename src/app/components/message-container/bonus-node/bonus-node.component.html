@@ -1,0 +1,23 @@
+<!-- <div class="bonus-block" [class]="{'bonus-open': isOpen(), 'bonus-expired': value().is_expired}" (click)="tapOpen()">
+    <div class="bonus-header"></div>
+    <div class="bonus-body"></div>
+    <div class="bonus-icon" i18n>Open</div>
+</div> -->
+<div class="node-header" (click)="tapOpen()">
+    <div class="node-icon">
+        <i class="iconfont icon-gift"></i>
+    </div>
+    <div class="node-body">
+        <div class="node-name">
+            生日快乐
+        </div>
+        @if (isOpen()) {
+            <div class="node-meta-bar">
+                已收款
+            </div>
+        }
+    </div>
+</div>
+<div class="node-footer">
+    红包
+</div>

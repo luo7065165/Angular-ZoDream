@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
 
 const SESSION_KEY = 'session_token';
+export const FINGERPRINT_KEY = '__fp';
 
 @Injectable({
     providedIn: 'root'
@@ -10,7 +11,6 @@ const SESSION_KEY = 'session_token';
 export class KeepAliveService {
 
     private readonly http = inject(HttpClient);
-
     public readonly pulsed = new Subject<any>();
 
     private sessionToken = '';
@@ -49,10 +49,16 @@ export class KeepAliveService {
         if (this.isLoading) {
             return;
         }
+        const history = window.localStorage.getItem(FINGERPRINT_KEY);
+        if (!history) {
+            this.next(5);
+            return;
+        }
         this.isLoading = true;
         this.http.post<any>('open/keep-alive', {
             since: this.lastAt,
             session_token: this.sessionToken,
+            sid: JSON.parse(history).k,
             delta: this.delta ++
         }).subscribe({
             next: res => {

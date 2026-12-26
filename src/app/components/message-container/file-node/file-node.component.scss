@@ -1,0 +1,52 @@
+@use '../../../theme/theme';
+:host {
+    --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
+    background-color: var(--#{theme.$prefix}node-arrow);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    display: flex;
+    min-width: 16rem;
+    padding: 0.5em 0.625em;
+    position: relative;
+    align-items: center;
+}
+
+.node-body {
+    flex: 1;
+}
+.node-icon {
+    font-size: 2rem;
+}
+.node-meta-bar {
+    color: var(--#{theme.$prefix}meta-text);
+    font-size: .8rem;
+    span {
+        &:not(:last-of-type) {
+            &::after {
+                content: '/';
+                margin: 0 .4rem;
+            }
+        }
+    }
+}
+.node-toolbar {
+    position: absolute;
+    left: 100%;
+    bottom: 0;
+    display: flex;
+    gap: .4rem;
+    margin-left: .4rem;
+    a {
+        display: inline-flex;
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: .8rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background-color: var(--#{theme.$prefix}panel);
+        cursor: pointer;
+        &:hover {
+            background-color: var(--#{theme.$prefix}input-hovered);
+        }
+    }
+}

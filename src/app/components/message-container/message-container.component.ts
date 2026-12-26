@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, effect, inject, input, model, output } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, input, model, output, untracked } from '@angular/core';
 import { IBlockItem } from '../link-rule';
 import { assetUri, formatAgo } from '../../theme/utils';
 import { IMessageBase } from './model';
@@ -7,7 +7,10 @@ import { IMessageBase } from './model';
     standalone: false,
     selector: 'app-message-container',
     templateUrl: './message-container.component.html',
-    styleUrls: ['./message-container.component.scss']
+    styleUrls: ['./message-container.component.scss'],
+    host: {
+        class: 'message-container'
+    }
 })
 export class MessageContainerComponent {
     private element = inject<ElementRef<HTMLDivElement>>(ElementRef);
@@ -17,6 +20,7 @@ export class MessageContainerComponent {
     public readonly more = input(false);
     public readonly maxTime = input(600000);
     public readonly currentId = input<string | number>();
+    public readonly multiple = input(false);
     public readonly loadMore = output<number>();
     public readonly tapped = output<IBlockItem>();
 
@@ -71,46 +75,20 @@ export class MessageContainerComponent {
     constructor() {
         effect(() => {
             this.items();
-            this.scrollBottom();
+            untracked(() => this.scrollBottom());
         });
     }
 
-    public formatAsset(val?: string) {
-        return assetUri(val);
-    }
-
-    public getMediaSource(item: IMessageBase) {
-        if (!item.extra_rule || item.extra_rule.length < 1) {
-            return this.formatAsset(item.content);
-        }
-        const rule = item.extra_rule[0];
-        if (item.type === 1) {
-            return this.formatAsset(rule.i);
-        }
-        if (item.type === 2 || item.type === 3) {
-            return this.formatAsset(rule['f']);
-        }
-        return this.formatAsset(rule.s);
+    public toggleCheck(item: IMessageBase) {
+        item.is_checked = !item.is_checked;
     }
 
     public onRuleTap(item: any) {
         this.tapped.emit(item);
     }
 
-    public tapNewsItem(item: any) {
-        this.tapped.emit({...item, type: 80});
-    }
-
-    public tapDownFile(item: IMessageBase) {
-        if (!item.extra_rule || item.extra_rule.length < 1) {
-            return;
-        }
-        const rule = item.extra_rule[0];
-        this.tapped.emit({
-            type: 5,
-            content: item.content,
-            file: rule['f']
-        });
+    public formatAsset(val?: string) {
+        return assetUri(val);
     }
 
     public messageIsUser(item: IMessageBase) {
@@ -128,7 +106,7 @@ export class MessageContainerComponent {
         setTimeout(() => {
             const ele = this.element.nativeElement;
             ele.scrollTo({
-                top: ele.clientHeight + 300
+                top: ele.scrollHeight
             });
         }, 100);
     }

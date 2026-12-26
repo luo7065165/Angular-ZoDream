@@ -1,12 +1,18 @@
 @use '../../../theme/theme';
 @use '../../../../bootstrap/desktop/scrollbar';
 .chat-pane {
+    --#{theme.$prefix}pane: var(--#{theme.$prefix}surface);
+    --#{theme.$prefix}pane-text: var(--#{theme.$prefix}surface-text);
+    --#{theme.$prefix}pane-child: var(--#{theme.$prefix}surface-child);
+    --#{theme.$prefix}pane-selected: var(--#{theme.$prefix}surface-selected);
+    --#{theme.$prefix}pane-selected-text: var(--#{theme.$prefix}surface-selected-text);
     width: 100%;
     display: block;
     position: fixed;
     left: 0;
     bottom: 0;
-    background-color: #eee;
+    background-color: var(--#{theme.$prefix}pane);
+    color: var(--#{theme.$prefix}pane-text);
     top: 0;
     z-index: 30;
     .pane-nav-bar {
@@ -21,10 +27,16 @@
             display: inline-block;
             padding: 0.3125rem 0.625rem;
             position: relative;
+            z-index: 20;
+            color: var(--#{theme.$prefix}pane-selected-text);
         }
         .menu-flyout {
             right: 0;
         }
+    }
+    .menu-flyout-body,
+    .menu-flyout-item {
+        width: 14rem;
     }
     .pane-header {
         position: relative;
@@ -53,14 +65,14 @@
             font-size: 1.25rem;
         }
         .remark {
-            color: #999;
+            color: var(--#{theme.$prefix}meta-text);
             font-size: 0.75rem;
         }
     }
     .search-input {
-        line-height: 1.875rem;
-        height: 1.875rem;
-        background-color: #fff;
+        line-height: 2.25rem;
+        height: 2.25rem;
+        background-color: var(--#{theme.$prefix}pane-child);
         padding: 0 1.875rem;
         cursor: default;
         margin: 0.625rem 0;
@@ -74,14 +86,16 @@
             }
             &.icon-plus {
                 right: 0;
-                border-left: 1px solid #ccc;
+                border-left: 1px solid var(--#{theme.$prefix}border);
                 &:hover {
-                    background-color: #eee;
+                    background-color: var(--#{theme.$prefix}pane);
                 }
             }
         }
     }
     .tab-box {
+        --#{theme.$prefix}tab-body: var(--#{theme.$prefix}pane-child);
+        --#{theme.$prefix}tab-body-text: var(--#{theme.$prefix}pane-text);
         position: absolute;
         top: 9.375rem;
         bottom: 0;
@@ -110,14 +124,14 @@
         flex-flow: row nowrap;
         font-size: 0.75rem;
         padding-bottom: .8rem;
-        border-bottom: 1px solid #ccc;
+        border-bottom: 1px solid var(--#{theme.$prefix}border);
         a {
             position: relative;
             text-align: center;
-            color: #666;
+            color: var(--#{theme.$prefix}pane-text);
             text-decoration: none;
             &.active {
-                color: #4693d0;
+                color: var(--#{theme.$prefix}pane-selected-text);
             }
         }
         .iconfont {
@@ -128,7 +142,7 @@
     .user-item {
         position: relative;
         padding: 0.5rem;
-        background-color: #fff;
+        background-color: var(--#{theme.$prefix}selected);
         margin-bottom: 0.625rem;
         cursor: pointer;
         .user-avatar {
@@ -149,7 +163,7 @@
                 font-size: 1.25rem;
             }
             .content {
-                color: #999;
+                color: var(--#{theme.$prefix}meta-text);
             }
             .time {
                 position: absolute;
@@ -161,11 +175,11 @@
                 position: absolute;
                 right: 0;
                 top: 0;
-                color: #fff;
+                color: var(--#{theme.$prefix}panel);
                 display: block;
                 width: 0.9375rem;
                 font-size: 0.75rem;
-                background: #f00;
+                background-color: var(--#{theme.$prefix}danger);
                 border-radius: 50%;
                 text-align: center;
             }
@@ -178,18 +192,20 @@
         bottom: 0;
         right: 0;
         left: 0;
-        background-color: #eee;
+        background-color: var(--#{theme.$prefix}pane);
         z-index: 40;
         .search-input {
             height: 3.125rem;
-            padding: 0 3.125rem 0 0;
+            padding: 0 2.5rem 0 0;
             input {
-                background-color: transparent;
+                background-color: var(--#{theme.$prefix}input);
+                color: var(--#{theme.$prefix}input-text);
                 border: none;
                 outline: none;
                 display: block;
                 height: 3.125rem;
                 width: 100%;
+                padding: 0 .25rem;
             }
             .iconfont {
                 top: 1.25rem;

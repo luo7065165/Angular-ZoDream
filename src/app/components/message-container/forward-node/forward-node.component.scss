@@ -1,0 +1,24 @@
+@use '../../../theme/theme';
+:host {
+    --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
+    background-color: var(--#{theme.$prefix}node-arrow);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    display: flex;
+    min-width: 16rem;
+    flex-direction: column;
+    gap: .8rem;
+    padding: 0.5em 0.625em;
+    user-select: none;
+}
+.node-header {
+    font-weight: bold;
+}
+.node-body {
+    font-weight: 300;
+    p {
+        margin: 0;
+    }
+}
+.node-footer {
+    font-size: .8rem;
+}
