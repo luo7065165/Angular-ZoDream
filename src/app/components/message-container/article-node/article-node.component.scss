@@ -3,6 +3,7 @@
     --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
     background-color: var(--#{theme.$prefix}node-arrow);
     border-radius: var(--#{theme.$prefix}message-radius);
+    border: 1px solid var(--#{theme.$prefix}border);
     display: flex;
     flex-direction: column;
     line-height: 1.5em;
@@ -53,5 +54,24 @@
     color: var(--#{theme.$prefix}body-text);
     .iconfont {
         color: var(--#{theme.$prefix}meta-text);
+    }
+}
+
+.node-word-bar {
+    display: inline-block;
+    &::before {
+        content: '(';
+    }
+    &::after {
+        content: ')';
+    }
+    a {
+        font-size: .8rem;
+        &:not(:last-of-type) {
+            &::after {
+                content: ';';
+                color: var(--#{theme.$prefix}meta-text);
+            }
+        }
     }
 }

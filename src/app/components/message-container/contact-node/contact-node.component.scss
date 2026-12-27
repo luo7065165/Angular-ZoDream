@@ -4,6 +4,7 @@
     background-color: var(--#{theme.$prefix}node-arrow);
     color: var(--#{theme.$prefix}body-text);
     border-radius: var(--#{theme.$prefix}message-radius);
+    border: 1px solid var(--#{theme.$prefix}border);
     display: block;
     min-width: 16rem;
     padding: 0.5em 0.625em;
@@ -19,6 +20,7 @@
         width: 2.5rem;
         height: 2.5rem;
         border-radius: var(--#{theme.$prefix}message-radius);
+        overflow: hidden;
         img {
             width: 100%;
             object-fit: contain;

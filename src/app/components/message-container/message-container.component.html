@@ -80,7 +80,15 @@
                 </div>
                 @if (item.quote) {
                     <div class="block-quote-container">
-                        <app-msg-text-node [value]="item.quote"/>
+                        <div class="history-line-item">
+                            <div class="item-user">
+                                {{ item.quote.user.name }}
+                            </div>
+                            <div class="item-body">
+                                <app-rule-block [value]="item.quote.content" [rules]="item.quote.extra_rule!"/>
+                            </div>
+                        </div>
+                        
                     </div>
                 }
             </div>

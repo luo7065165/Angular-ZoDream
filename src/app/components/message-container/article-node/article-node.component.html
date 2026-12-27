@@ -11,11 +11,13 @@
             <i class="iconfont icon-heart"></i>
             3
         </a>
-        (
-        @for (item of items(); track $index) {
-            <a [href]="item.url">{{ item.name }}</a>
+        @if (items().length > 0) {
+            <div class="node-word-bar">
+                @for (item of items(); track $index) {
+                    <a [href]="item.url">{{ item.name }}</a>
+                }
+            </div>
         }
-        )
     </div>
     <div class="node-meta-bar">
         <a class="tag-item">

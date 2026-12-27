@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, effect, inject, input, model, output, untracked } from '@angular/core';
+import { Component, ElementRef, HostListener, computed, effect, inject, input, model, output, untracked } from '@angular/core';
 import { IBlockItem } from '../link-rule';
 import { assetUri, formatAgo } from '../../theme/utils';
 import { IMessageBase } from './model';
@@ -24,6 +24,7 @@ export class MessageContainerComponent {
     public readonly loadMore = output<number>();
     public readonly tapped = output<IBlockItem>();
 
+    private scrollable = true;
     private minId = 0;
 
     public readonly formatItems = computed<IMessageBase[]>(() => {
@@ -75,8 +76,19 @@ export class MessageContainerComponent {
     constructor() {
         effect(() => {
             this.items();
-            untracked(() => this.scrollBottom());
+            untracked(() => {
+                if (this.scrollable) {
+                    this.scrollBottom();
+                }
+            });
         });
+    }
+
+    @HostListener('scroll', ['$event'])
+    public onScroll(event: Event) {
+        const target = event.target as HTMLDivElement;
+        const y = target.scrollTop + target.offsetHeight;
+        this.scrollable = target.scrollHeight < y + 10;
     }
 
     public toggleCheck(item: IMessageBase) {

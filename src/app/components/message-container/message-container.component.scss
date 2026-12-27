@@ -136,3 +136,21 @@
         max-width: 15em;
     }
 }
+.history-line-item {
+    display: flex;
+    gap: .4rem;
+    .item-user {
+        color: var(--#{theme.$prefix}meta-text);
+        &::after {
+            content: ':';
+            color: var(--#{theme.$prefix}border);
+            font-weight: bold;
+        }
+    }
+}
+.block-quote-container {
+    margin-top: .4rem;
+    background-color: var(--#{theme.$prefix}light);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    padding: .625rem;
+}

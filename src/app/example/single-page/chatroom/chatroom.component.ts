@@ -124,19 +124,21 @@ export class ExampleChatroomComponent {
         const data = this.dataForm().value();
         setTimeout(() => {
             e?.reset();
-            this.items.update(v => {
-                v.push({
-                    id: ++this.guid,
-                    content: data.content,
-                    type: 0,
-                    user: this.authUser(),
-                    created_at: new Date(),
-                    send_state: 1
-                });
-                return [...v];
-            });
+            const item = <IMessageBase>{
+                id: ++this.guid,
+                content: data.content,
+                type: 0,
+                user: this.authUser(),
+                created_at: new Date(),
+                send_state: 1,
+            };
+            this.items.update(v => [...v, item]);
             this.dataForm.content().value.set('');
-            this.testReply('哈哈', 2);
+            this.testReply({
+                type: 0,
+                content: 'i see',
+                quote: item
+            }, 2);
         }, 1000);
     }
 

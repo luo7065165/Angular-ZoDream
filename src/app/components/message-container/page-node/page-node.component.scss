@@ -5,6 +5,7 @@
 .node-body {
     background-color: var(--#{theme.$prefix}node-arrow);
     border-radius: var(--#{theme.$prefix}message-radius);
+    border: 1px solid var(--#{theme.$prefix}border);
     display: flex;
     flex-direction: column;
     min-width: 20rem;

@@ -3,6 +3,7 @@
     --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
     background-color: var(--#{theme.$prefix}node-arrow);
     border-radius: var(--#{theme.$prefix}message-radius);
+    border: 1px solid var(--#{theme.$prefix}border);
     display: flex;
     min-width: 16rem;
     flex-direction: column;
@@ -21,4 +22,17 @@
 }
 .node-footer {
     font-size: .8rem;
+}
+
+.history-line-item {
+    display: flex;
+    gap: .4rem;
+    .item-user {
+        color: var(--#{theme.$prefix}meta-text);
+        &::after {
+            content: ':';
+            color: var(--#{theme.$prefix}border);
+            font-weight: bold;
+        }
+    }
 }
