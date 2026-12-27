@@ -77,6 +77,18 @@
                         </div>
                     }
                 }
+                @switch (item.send_state) {
+                    @case (0) {
+                        <div class="block-node-state" title="发送中">
+                            <span class="animate-sending"></span>
+                        </div>
+                    }
+                    @case (2) {
+                        <div class="block-node-state --with-error" title="发送失败">
+                            !
+                        </div>
+                    }
+                }
                 </div>
                 @if (item.quote) {
                     <div class="block-quote-container">

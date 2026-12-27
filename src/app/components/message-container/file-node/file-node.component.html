@@ -5,12 +5,14 @@
         <span>已过期</span>
     </div>
 </div>
-<div class="node-icon">
+<div class="node-icon" [class.--with-progress]="isLoading()" [style]="iconStyle()">
     <i class="iconfont icon-file-archive-o"></i>
 </div>
 
+@if (!isLoading()) {
 <div class="node-toolbar">
     <a i18n-title title="Download" (click)="tapDownload()">
         <i class="iconfont icon-download"></i>
     </a>
 </div>
+}

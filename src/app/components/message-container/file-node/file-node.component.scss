@@ -15,6 +15,14 @@
 }
 .node-icon {
     font-size: 2rem;
+    &.--with-progress {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+    }
 }
 .node-meta-bar {
     color: var(--#{theme.$prefix}meta-text);

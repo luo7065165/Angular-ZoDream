@@ -154,3 +154,37 @@
     border-radius: var(--#{theme.$prefix}message-radius);
     padding: .625rem;
 }
+.block-node-state {
+    position: absolute;
+    left: -2rem;
+    bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background-color: var(--#{theme.$prefix}light);
+    border: 1px solid var(--#{theme.$prefix}border);
+    &.--with-success {
+        color: var(--#{theme.$prefix}success);
+    }
+    &.--with-error {
+        color: var(--#{theme.$prefix}danger);
+        border-color: var(--#{theme.$prefix}danger);
+    }
+}
+
+.animate-sending {
+    width: .375rem;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    animation: state1 1s infinite linear alternate;
+}
+
+@keyframes state1 {
+    0%  {box-shadow: .375rem 0 #000, -.375rem 0 #0002;background: #000 }
+    33% {box-shadow: .375rem 0 #000, -.375rem 0 #0002;background: #0002}
+    66% {box-shadow: .375rem 0 #0002,-.375rem 0 #000; background: #0002}
+    100%{box-shadow: .375rem 0 #0002,-.375rem 0 #000; background: #000 }
+}
