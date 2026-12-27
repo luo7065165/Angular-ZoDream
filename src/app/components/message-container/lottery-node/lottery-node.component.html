@@ -1,0 +1,18 @@
+<div class="node-header" (click)="tapOpen()">
+    <div class="node-icon">
+        <i class="iconfont icon-gift"></i>
+    </div>
+    <div class="node-body">
+        <div class="node-name">
+            抽游戏
+        </div>
+        @if (isOpen()) {
+            <div class="node-meta-bar">
+                已参与
+            </div>
+        }
+    </div>
+</div>
+<div class="node-footer">
+    抽奖
+</div>

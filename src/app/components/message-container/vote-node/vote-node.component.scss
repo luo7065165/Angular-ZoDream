@@ -1,0 +1,94 @@
+@use '../../../theme/theme';
+:host {
+    --#{theme.$prefix}node-arrow: var(--#{theme.$prefix}panel);
+    background-color: var(--#{theme.$prefix}node-arrow);
+    border-radius: var(--#{theme.$prefix}message-radius);
+    border: 1px solid var(--#{theme.$prefix}border);
+    display: flex;
+    flex-direction: column;
+    min-width: 20rem;
+    width: 100%;
+    max-width: 30rem;
+    padding: .625rem 0;
+    &.--with-voteable {
+        .vote-item {
+            &:hover {
+                background-color: var(--#{theme.$prefix}input-hovered);
+                .item-icon {
+                    color: var(--#{theme.$prefix}primary);
+                    background-color: var(--#{theme.$prefix}primary-text);
+                    span {
+                        display: none;
+                    }
+                    .iconfont {
+                        display: inline-block;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.m-half {
+    padding: 0 .625rem .625rem;
+}
+
+.vote-item {
+    background-color: var(--#{theme.$prefix}message-list);
+    display: flex;
+    gap: .4rem;
+    color: var(--#{theme.$prefix}body-text);
+    text-decoration: none;
+    padding: 0 .8rem;
+    cursor: pointer;
+    .item-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background-color: var(--#{theme.$prefix}light);
+        color: var(--#{theme.$prefix}light-text);
+        .iconfont {
+            display: none;
+        }
+    }
+    .item-title {
+        padding: 0.3125rem 0;
+        font-size: 1rem;
+        word-wrap: break-word;
+        z-index: 1;
+        position: relative;
+    }
+    .item-body {
+        flex: 1;
+        position: relative;
+    }
+    .item-meta {
+        color: var(--#{theme.$prefix}meta-text);
+    }
+    .item-progress {
+        position: absolute;
+        z-index: 0;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        background-color: var(--#{theme.$prefix}light);
+        
+    }
+    .item-progress-raw {
+        color: var(--#{theme.$prefix}border);
+        position: absolute;
+        z-index: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: end;
+        align-items: center;
+    }
+    &:not(:last-of-type) {
+        margin-bottom: .4rem;
+    }
+}

@@ -1,9 +1,6 @@
 @use '../../../theme/theme';
 $radius: .375rem;
 .dialog-box {
-    width: 20rem;
-    margin-left: -10rem;
-    height: auto;
     border-radius: $radius;
     .btn-group {
         display: flex;
@@ -60,4 +57,12 @@ textarea {
    100%{
         box-shadow: 0 0 0rem var(--#{theme.$prefix}primary);
    }
+}
+
+@media (min-width: 48rem) {
+    .dialog-box {
+        width: 20rem;
+        margin-left: -10rem;
+        height: auto;
+    }
 }

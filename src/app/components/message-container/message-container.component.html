@@ -56,6 +56,15 @@
                     @case (90) {
                         <app-msg-confirm-node [value]="item" />
                     }
+                    @case (70) {
+                        <app-msg-vote-node [value]="item" />
+                    }
+                    @case (71) {
+                        <app-msg-lottery-node class="--with-arrow" [value]="item" />
+                    }
+                    @case (72) {
+                        <app-msg-crowdfunding-node class="--with-arrow" [value]="item" />
+                    }
                     @default {
                         <app-msg-text-node class="--with-arrow" [value]="item" (tapped)="onRuleTap($event)"/>
                         <div class="block-toolbar">

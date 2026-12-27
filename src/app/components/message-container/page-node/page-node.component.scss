@@ -48,11 +48,10 @@
         width: 2rem;
         height: 2rem;
         border-radius: 50%;
-        background-color: var(--#{theme.$prefix}secondary);
-        color: var(--#{theme.$prefix}secondary-text);
+        background-color: var(--#{theme.$prefix}light);
+        color: var(--#{theme.$prefix}light-text);
     }
     .item-title {
-        flex: 1;
         padding: 0.3125rem 0;
         font-size: 1rem;
         font-weight: bold;

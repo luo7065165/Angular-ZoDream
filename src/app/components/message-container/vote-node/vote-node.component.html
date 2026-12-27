@@ -1,0 +1,22 @@
+<div class="m-half">
+    {{ content() }}
+</div>
+<div class="node-body">
+    @for (item of items(); track $index; let i = $index) {
+        <div class="vote-item" (click)="tapVote(item)">
+            <div class="item-icon">
+                <span>{{ i + 1 }}</span>
+                @if (voteable()) {
+                    <i class="iconfont icon-thumbs-o-up"></i>
+                }
+            </div>
+            <div class="item-body">
+                <div class="item-progress" [style]="{width: item.progress + '%'}"></div>
+                @if (!voteable()) {
+                    <span class="item-progress-raw">{{ item.amount }}</span>
+                }
+                <div class="item-title">{{ item.content }}</div>
+            </div>
+        </div>
+    }
+</div>

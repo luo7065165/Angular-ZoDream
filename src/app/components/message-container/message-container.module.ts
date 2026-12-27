@@ -17,6 +17,9 @@ import { CallNodeComponent } from './call-node/call-node.component';
 import { PageNodeComponent } from './page-node/page-node.component';
 import { ContactNodeComponent } from './contact-node/contact-node.component';
 import { ArticleNodeComponent } from './article-node/article-node.component';
+import { VoteNodeComponent } from './vote-node/vote-node.component';
+import { LotteryNodeComponent } from './lottery-node/lottery-node.component';
+import { CrowdfundingNodeComponent } from './crowdfunding-node/crowdfunding-node.component';
 
 @NgModule({
     imports: [
@@ -39,7 +42,10 @@ import { ArticleNodeComponent } from './article-node/article-node.component';
         CallNodeComponent,
         PageNodeComponent,
         ContactNodeComponent,
-        ArticleNodeComponent
+        ArticleNodeComponent,
+        VoteNodeComponent,
+        LotteryNodeComponent,
+        CrowdfundingNodeComponent,
     ],
     exports: [
         MessageContainerComponent,

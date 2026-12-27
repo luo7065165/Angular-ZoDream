@@ -65,7 +65,19 @@ export class ExampleChatroomComponent {
             extra_rule: [
                 {f: 'assets/images/file/20230620/1687271870688342.pdf'}
             ]
+        }, 5);
+        this.testReply({
+            type: 70,
+            content: '红包'
         }, 6);
+        this.testReply({
+            type: 71,
+            content: '红包'
+        }, 7);
+        this.testReply({
+            type: 72,
+            content: '红包'
+        }, 7);
         this.testReply({
             type: 66,
             content: '红包'
